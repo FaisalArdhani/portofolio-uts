@@ -1,0 +1,1327 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Faisal Ardhani — Portfolio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0a0a0f;
+        --surface: #12121a;
+        --card: #1a1a26;
+        --border: #ffffff12;
+        --accent: #6c63ff;
+        --accent2: #ff6b9d;
+        --accent3: #00d9b8;
+        --text: #e8e8f0;
+        --muted: #8888aa;
+        --white: #ffffff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      /* NOISE TEXTURE OVERLAY */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.4;
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 100;
+        padding: 1.2rem 3rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(10, 10, 15, 0.85);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-logo {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.2rem;
+        color: var(--white);
+        letter-spacing: -0.02em;
+      }
+
+      .nav-logo span {
+        color: var(--accent);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--muted);
+        text-decoration: none;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        transition: color 0.25s;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent);
+      }
+
+      /* HERO */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 8rem 3rem 4rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 60% 60% at 70% 40%,
+            rgba(108, 99, 255, 0.18) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 40% 40% at 20% 70%,
+            rgba(255, 107, 157, 0.12) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse 50% 50% at 50% 50%,
+            rgba(0, 217, 184, 0.06) 0%,
+            transparent 70%
+          );
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+        position: relative;
+        z-index: 1;
+        align-items: center;
+      }
+
+      .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.4rem 1rem;
+        background: rgba(108, 99, 255, 0.15);
+        border: 1px solid rgba(108, 99, 255, 0.3);
+        border-radius: 100px;
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--accent);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 1.5rem;
+      }
+
+      .hero-tag::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        background: var(--accent);
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(0.8);
+        }
+      }
+
+      h1 {
+        font-family: "Syne", sans-serif;
+        font-size: clamp(2.8rem, 5vw, 4.5rem);
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        color: var(--white);
+        margin-bottom: 1.5rem;
+      }
+
+      h1 .line-accent {
+        color: var(--accent);
+      }
+      h1 .line-pink {
+        color: var(--accent2);
+      }
+
+      .hero-desc {
+        font-size: 1.05rem;
+        color: var(--muted);
+        max-width: 480px;
+        margin-bottom: 2.5rem;
+        font-weight: 300;
+        line-height: 1.75;
+      }
+
+      .hero-btns {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary {
+        padding: 0.85rem 2rem;
+        background: var(--accent);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.9rem;
+        font-weight: 500;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.25s;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn-primary:hover {
+        background: #7d76ff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(108, 99, 255, 0.4);
+      }
+
+      .btn-outline {
+        padding: 0.85rem 2rem;
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.9rem;
+        font-weight: 500;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.25s;
+      }
+
+      .btn-outline:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      /* PROFILE CARD */
+      .profile-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 2.5rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .profile-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--accent),
+          var(--accent2),
+          var(--accent3)
+        );
+      }
+
+      .avatar-wrap {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 1.5rem;
+        position: relative;
+      }
+
+      .avatar-ring {
+        position: absolute;
+        inset: -6px;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        background:
+          linear-gradient(var(--card), var(--card)) padding-box,
+          linear-gradient(135deg, var(--accent), var(--accent2)) border-box;
+        animation: spin 8s linear infinite;
+        z-index: 1;
+      }
+
+      .avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 3px solid var(--border);
+
+        position: relative;
+        z-index: 2;
+      }
+
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border-radius: 50%;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .profile-name {
+        font-family: "Syne", sans-serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--white);
+        margin-bottom: 0.3rem;
+      }
+
+      .profile-title {
+        font-size: 0.85rem;
+        color: var(--accent);
+        font-weight: 500;
+        letter-spacing: 0.05em;
+        margin-bottom: 1.5rem;
+      }
+
+      .profile-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.8rem;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .stat-item {
+        text-align: center;
+      }
+
+      .stat-num {
+        font-family: "Syne", sans-serif;
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: var(--white);
+        display: block;
+      }
+
+      .stat-label {
+        font-size: 0.72rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      /* SECTIONS */
+      section {
+        padding: 6rem 3rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+      }
+
+      .section-label {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        margin-bottom: 0.8rem;
+      }
+
+      h2 {
+        font-family: "Syne", sans-serif;
+        font-size: clamp(1.8rem, 3vw, 2.8rem);
+        font-weight: 800;
+        color: var(--white);
+        letter-spacing: -0.02em;
+        margin-bottom: 1rem;
+        line-height: 1.1;
+      }
+
+      .section-desc {
+        color: var(--muted);
+        font-size: 1rem;
+        max-width: 600px;
+        margin-bottom: 3.5rem;
+        line-height: 1.7;
+      }
+
+      /* ABOUT */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: start;
+      }
+
+      .about-text p {
+        color: var(--muted);
+        line-height: 1.8;
+        margin-bottom: 1.2rem;
+        font-size: 0.98rem;
+      }
+
+      .about-text p strong {
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      .info-list {
+        list-style: none;
+      }
+
+      .info-list li {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.9rem 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.9rem;
+      }
+
+      .info-list li:last-child {
+        border-bottom: none;
+      }
+
+      .info-label {
+        color: var(--muted);
+        min-width: 120px;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .info-val {
+        color: var(--text);
+        font-weight: 400;
+      }
+
+      /* EDUCATION */
+      .edu-timeline {
+        position: relative;
+        padding-left: 2rem;
+      }
+
+      .edu-timeline::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 8px;
+        bottom: 8px;
+        width: 1px;
+        background: linear-gradient(
+          to bottom,
+          var(--accent),
+          var(--accent2),
+          transparent
+        );
+      }
+
+      .edu-item {
+        position: relative;
+        margin-bottom: 2.5rem;
+        padding: 1.5rem 2rem;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        transition: border-color 0.25s;
+      }
+
+      .edu-item:hover {
+        border-color: rgba(108, 99, 255, 0.4);
+      }
+
+      .edu-item::before {
+        content: "";
+        position: absolute;
+        left: -2.47rem;
+        top: 1.8rem;
+        width: 10px;
+        height: 10px;
+        background: var(--accent);
+        border-radius: 50%;
+        border: 2px solid var(--bg);
+      }
+
+      .edu-year {
+        font-size: 0.75rem;
+        color: var(--accent);
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 0.4rem;
+      }
+
+      .edu-school {
+        font-family: "Syne", sans-serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--white);
+        margin-bottom: 0.25rem;
+      }
+
+      .edu-major {
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+
+      /* SKILLS */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .skill-cat {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.8rem;
+        transition: all 0.25s;
+      }
+
+      .skill-cat:hover {
+        border-color: rgba(108, 99, 255, 0.35);
+        transform: translateY(-3px);
+      }
+
+      .skill-cat-title {
+        font-family: "Syne", sans-serif;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--white);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .skill-cat-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+      }
+
+      .skill-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .skill-tag {
+        padding: 0.3rem 0.85rem;
+        border-radius: 100px;
+        font-size: 0.78rem;
+        font-weight: 500;
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        border: 1px solid var(--border);
+        transition: all 0.2s;
+      }
+
+      .skill-tag:hover {
+        background: rgba(108, 99, 255, 0.2);
+        border-color: rgba(108, 99, 255, 0.5);
+        color: var(--accent);
+      }
+
+      /* EXPERIENCE */
+      .exp-grid {
+        display: grid;
+        gap: 1.5rem;
+      }
+
+      .exp-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 2rem;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 1.5rem;
+        align-items: start;
+        transition: all 0.25s;
+      }
+
+      .exp-card:hover {
+        border-color: rgba(0, 217, 184, 0.35);
+        transform: translateX(4px);
+      }
+
+      .exp-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: rgba(108, 99, 255, 0.15);
+        border: 1px solid rgba(108, 99, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        flex-shrink: 0;
+      }
+
+      .exp-period {
+        font-size: 0.75rem;
+        color: var(--accent3);
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 0.3rem;
+      }
+
+      .exp-role {
+        font-family: "Syne", sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--white);
+        margin-bottom: 0.2rem;
+      }
+
+      .exp-org {
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-bottom: 0.8rem;
+      }
+
+      .exp-desc {
+        font-size: 0.88rem;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      /* PROJECTS */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .project-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: all 0.3s;
+        position: relative;
+      }
+
+      .project-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(108, 99, 255, 0.4);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      }
+
+      .project-thumb {
+        height: 160px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .thumb-1 {
+        background: linear-gradient(135deg, #1a1a4e, #2d2d8f);
+      }
+      .thumb-2 {
+        background: linear-gradient(135deg, #1a2d1a, #2d5a2d);
+      }
+      .thumb-3 {
+        background: linear-gradient(135deg, #2d1a2d, #5a2d5a);
+      }
+
+      .project-body {
+        padding: 1.5rem;
+      }
+
+      .project-badges {
+        display: flex;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+        margin-bottom: 0.8rem;
+      }
+
+      .badge {
+        padding: 0.2rem 0.65rem;
+        border-radius: 100px;
+        font-size: 0.7rem;
+        font-weight: 500;
+        background: rgba(108, 99, 255, 0.15);
+        color: var(--accent);
+        border: 1px solid rgba(108, 99, 255, 0.25);
+      }
+
+      .project-title {
+        font-family: "Syne", sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--white);
+        margin-bottom: 0.5rem;
+      }
+
+      .project-desc {
+        font-size: 0.85rem;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      /* CONTACT */
+      .contact-wrap {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 3.5rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .contact-wrap::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 80% 50% at 50% 0%,
+          rgba(108, 99, 255, 0.1),
+          transparent
+        );
+      }
+
+      .contact-wrap > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .contact-links {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-top: 2rem;
+      }
+
+      .contact-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.8rem 1.5rem;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.88rem;
+        font-weight: 500;
+        transition: all 0.25s;
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .contact-link:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-3px);
+        background: rgba(108, 99, 255, 0.1);
+      }
+
+      /* FOOTER */
+      footer {
+        text-align: center;
+        padding: 2rem 3rem;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.8rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      footer span {
+        color: var(--accent);
+      }
+
+      /* DIVIDER */
+      .section-divider {
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--border),
+          transparent
+        );
+        margin: 0 3rem;
+        max-width: calc(1200px - 6rem);
+      }
+
+      /* ANIMATIONS */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-content {
+        animation: fadeUp 0.8s ease both;
+      }
+      .profile-card {
+        animation: fadeUp 0.8s 0.2s ease both;
+      }
+
+      /* SCROLLBAR */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(108, 99, 255, 0.4);
+        border-radius: 3px;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        nav {
+          padding: 1rem 1.5rem;
+        }
+        .nav-links {
+          display: none;
+        }
+        .hero {
+          padding: 7rem 1.5rem 3rem;
+        }
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+        }
+        section {
+          padding: 4rem 1.5rem;
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+        .contact-wrap {
+          padding: 2.5rem 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <div class="nav-logo">FA<span>.</span></div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-bg"></div>
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-tag">Available for Collaboration</div>
+          <h1>
+            Hi, I'm<br />
+            <span class="line-accent">Faisal</span><br />
+            <span class="line-pink">Ardhani</span>
+          </h1>
+          <p class="hero-desc">
+            Mahasiswa Teknik Informatika di Universitas Pamulang, bersemangat
+            dalam pengembangan backend dan membangun solusi teknologi yang
+            berdampak nyata.
+          </p>
+          <div class="hero-btns">
+            <a href="#projects" class="btn-primary">Lihat Projek →</a>
+            <a href="#contact" class="btn-outline">Hubungi Saya</a>
+          </div>
+        </div>
+        <div class="profile-card">
+          <div class="avatar-wrap">
+            <div class="avatar-ring"></div>
+            <div class="avatar">
+              <img
+                src="./img/Faisal-Ardhani.jpg"
+                alt="Foto Faisal Ardhani"
+                title="Foto Faisal Ardhani"
+              />
+            </div>
+          </div>
+          <div class="profile-name">Faisal Ardhani</div>
+          <div class="profile-title">Backend Developer · Informatika '22</div>
+          <div class="profile-stats">
+            <div class="stat-item">
+              <span class="stat-num">3</span>
+              <span class="stat-label">Projek</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">2026</span>
+              <span class="stat-label">Sedang Kuliah</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">IV</span>
+              <span class="stat-label">Semester</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-label">01 — About Me</div>
+      <h2>Tentang Saya</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            Saya adalah <strong>Faisal Ardhani</strong>, mahasiswa Teknik
+            Informatika semester IV di Universitas Pamulang. Lahir di Depok pada
+            13 Desember 2004, saya memiliki ketertarikan kuat pada pengembangan
+            perangkat lunak, khususnya di sisi backend.
+          </p>
+          <p>
+            Saat ini saya sedang mendalami ekosistem
+            <strong>JavaScript (Node.js, Express)</strong>, database relasional
+            dengan <strong>Sequelize & MySQL</strong>, serta mengikuti program
+            CodingCamp Dicoding untuk memperkuat fondasi Full Stack Development
+            saya.
+          </p>
+          <p>
+            Di luar coding, saya menjalani program
+            <strong>calisthenics di rumah</strong> dengan prinsip progressive
+            overload — karena saya percaya disiplin fisik dan mental saling
+            menguatkan satu sama lain.
+          </p>
+        </div>
+        <ul class="info-list">
+          <li>
+            <span class="info-label">Nama</span>
+            <span class="info-val">Faisal Ardhani</span>
+          </li>
+          <li>
+            <span class="info-label">Tempat Lahir</span>
+            <span class="info-val">Depok, 13 Des 2004</span>
+          </li>
+          <li>
+            <span class="info-label">Universitas</span>
+            <span class="info-val">Universitas Pamulang</span>
+          </li>
+          <li>
+            <span class="info-label">Prodi</span>
+            <span class="info-val">Teknik Informatika S-1</span>
+          </li>
+          <li>
+            <span class="info-label">Semester</span>
+            <span class="info-val">IV (Genap 2025/2026)</span>
+          </li>
+          <li>
+            <span class="info-label">Fokus</span>
+            <span class="info-val">Backend Development</span>
+          </li>
+          <li>
+            <span class="info-label">Email</span>
+            <span class="info-val">faisal.ardhani@email.com</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="section-label">02 — Education</div>
+      <h2>Riwayat Pendidikan</h2>
+      <p class="section-desc">
+        Perjalanan akademik yang membentuk fondasi teknis dan analitis saya.
+      </p>
+      <div class="edu-timeline">
+        <div class="edu-item">
+          <div class="edu-year">2022 — Sekarang</div>
+          <div class="edu-school">Universitas Pamulang (UNPAM)</div>
+          <div class="edu-major">
+            S-1 Teknik Informatika · Semester IV · Tangerang Selatan
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-year">2025 — Sekarang</div>
+          <div class="edu-school">Dicoding CodingCamp</div>
+          <div class="edu-major">
+            Full Stack Developer Scholarship · Deadline Juni 2026
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-year">2019 — 2022</div>
+          <div class="edu-school">SMA / Sederajat</div>
+          <div class="edu-major">Depok, Jawa Barat</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-label">03 — Skills</div>
+      <h2>Keahlian</h2>
+      <p class="section-desc">
+        Teknologi dan tools yang saya kuasai dan terus saya pelajari.
+      </p>
+      <div class="skills-grid">
+        <div class="skill-cat">
+          <div class="skill-cat-title">
+            <div
+              class="skill-cat-icon"
+              style="background: rgba(108, 99, 255, 0.2)"
+            >
+              🖥️
+            </div>
+            Backend
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">Express.js</span>
+            <span class="skill-tag">Java (OOP)</span>
+            <span class="skill-tag">REST API</span>
+            <span class="skill-tag">Sequelize</span>
+            <span class="skill-tag">JWT Auth</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <div class="skill-cat-title">
+            <div
+              class="skill-cat-icon"
+              style="background: rgba(0, 217, 184, 0.2)"
+            >
+              🗄️
+            </div>
+            Database
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">SQL Dasar</span>
+            <span class="skill-tag">Relational DB</span>
+            <span class="skill-tag">ERD Design</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <div class="skill-cat-title">
+            <div
+              class="skill-cat-icon"
+              style="background: rgba(255, 107, 157, 0.2)"
+            >
+              📊
+            </div>
+            Data & ML
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">K-Means</span>
+            <span class="skill-tag">Random Forest</span>
+            <span class="skill-tag">Apriori</span>
+            <span class="skill-tag">Google Colab</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <div class="skill-cat-title">
+            <div
+              class="skill-cat-icon"
+              style="background: rgba(255, 200, 0, 0.15)"
+            >
+              ☁️
+            </div>
+            Cloud & Tools
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Git & GitHub</span>
+            <span class="skill-tag">Railway</span>
+            <span class="skill-tag">Vercel</span>
+            <span class="skill-tag">Supabase</span>
+            <span class="skill-tag">Postman</span>
+            <span class="skill-tag">Figma</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <div class="skill-cat-title">
+            <div
+              class="skill-cat-icon"
+              style="background: rgba(108, 99, 255, 0.2)"
+            >
+              🎨
+            </div>
+            Frontend Dasar
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">OOP JS</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <div class="skill-cat-title">
+            <div
+              class="skill-cat-icon"
+              style="background: rgba(0, 217, 184, 0.2)"
+            >
+              💡
+            </div>
+            Soft Skills
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Problem Solving</span>
+            <span class="skill-tag">Teamwork</span>
+            <span class="skill-tag">Kaizen Mindset</span>
+            <span class="skill-tag">Self-Learning</span>
+            <span class="skill-tag">Documentation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-label">04 — Experience</div>
+      <h2>Pengalaman</h2>
+      <p class="section-desc">
+        Organisasi dan pengalaman kerja yang membentuk kemampuan saya.
+      </p>
+      <div class="exp-grid">
+        <div class="exp-card">
+          <div class="exp-icon">🏗️</div>
+          <div>
+            <div class="exp-period">2025 — Sekarang</div>
+            <div class="exp-role">Backend Developer — Pasarlokal</div>
+            <div class="exp-org">Proyek Tim Kuliah · Universitas Pamulang</div>
+            <div class="exp-desc">
+              Mengembangkan backend platform marketplace lokal menggunakan
+              Node.js, Express.js, dan MySQL. Bertanggung jawab atas desain
+              database, implementasi REST API, dan sistem autentikasi pengguna,
+              dan sekarang masih tahap pengembangan.
+            </div>
+          </div>
+        </div>
+        <div class="exp-card">
+          <div class="exp-icon">🎓</div>
+          <div>
+            <div class="exp-period">2025 — Sekarang</div>
+            <div class="exp-role">Full Stack Developer</div>
+            <div class="exp-org">Dicoding CodingCamp · Beasiswa Dicoding</div>
+            <div class="exp-desc">
+              Mengikuti program beasiswa intensif untuk menguasai full stack
+              development, mencakup frontend, backend, database, dan deployment
+              ke cloud. Target selesai Juni 2026.
+            </div>
+          </div>
+        </div>
+        <div class="exp-card">
+          <div class="exp-icon">📚</div>
+          <div>
+            <div class="exp-period">2022 — Sekarang</div>
+            <div class="exp-role">Mahasiswa Aktif</div>
+            <div class="exp-org">Program Studi Teknik Informatika · UNPAM</div>
+            <div class="exp-desc">
+              Aktif mengikuti berbagai mata kuliah teknis meliputi Pemrograman
+              Java, Data Mining, Automata, Interaksi Manusia Komputer, dan Cloud
+              Computing.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-label">05 — Projects</div>
+      <h2>Daftar Projek</h2>
+      <p class="section-desc">
+        Karya dan projek yang telah saya kerjakan selama masa perkuliahan.
+      </p>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-thumb thumb-1">�️</div>
+          <div class="project-body">
+            <div class="project-badges">
+              <span class="badge">Web App</span>
+              <span class="badge">Meme</span>
+              <span class="badge">GitHub</span>
+            </div>
+            <div class="project-title">memeVerse</div>
+            <div class="project-desc">
+              Proyek memeVerse menampilkan koleksi meme interaktif dengan
+              upload, like, dan halaman detail. Karya ini menunjukkan kemampuan
+              membuat aplikasi web yang fun dan mudah digunakan.
+            </div>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-thumb thumb-2">🐙</div>
+          <div class="project-body">
+            <div class="project-badges">
+              <span class="badge">CLI</span>
+              <span class="badge">GitHub</span>
+              <span class="badge">Terminal</span>
+            </div>
+            <div class="project-title">github_profile_cli</div>
+            <div class="project-desc">
+              Tool baris perintah untuk melihat profil GitHub dengan cepat.
+              Menampilkan statistik repositori dan data pengguna langsung dari
+              terminal.
+            </div>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-thumb thumb-3">🎬</div>
+          <div class="project-body">
+            <div class="project-badges">
+              <span class="badge">Anime</span>
+              <span class="badge">Movie</span>
+              <span class="badge">UI</span>
+            </div>
+            <div class="project-title">AnimeMovie</div>
+            <div class="project-desc">
+              Aplikasi katalog film anime dengan tampilan modern dan pencarian
+              mudah. Proyek ini memperlihatkan kemampuan membangun antarmuka
+              yang menarik untuk penggemar anime.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-label">06 — Contact</div>
+      <h2>Hubungi Saya</h2>
+      <div class="contact-wrap">
+        <p
+          style="
+            color: var(--muted);
+            font-size: 1rem;
+            line-height: 1.7;
+            max-width: 480px;
+            margin: 0 auto 0.5rem;
+          "
+        >
+          Terbuka untuk kolaborasi projek, diskusi teknologi, maupun kesempatan
+          magang. Jangan ragu untuk menghubungi saya!
+        </p>
+        <div class="contact-links">
+          <a href="mailto:faislardhni@email.com" class="contact-link">
+            ✉️ Email
+          </a>
+          <a
+            href="https://github.com/FaisalArdhani"
+            class="contact-link"
+            target="_blank"
+          >
+            🐙 GitHub
+          </a>
+          <a
+            href="www.linkedin.com/in/faisal-ardhani-421379230"
+            class="contact-link"
+            target="_blank"
+          >
+            💼 LinkedIn
+          </a>
+          <a
+            href="https://www.instagram.com/faisal.ardhanii/"
+            class="contact-link"
+            target="_blank"
+          >
+            📸 Instagram
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      Dibuat dengan oleh <span>Faisal Ardhani</span> · Teknik Informatika UNPAM
+      2025/2026
+    </footer>
+  </body>
+</html>
